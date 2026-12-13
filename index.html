@@ -2,43 +2,88 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My SCST1133 E-Portfolio</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nur Dannya | Portfolio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #800000; /* maroon */
+      color: #fff;
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    .container { max-width: 800px; margin: 0 auto; text-align: center; }
+    h1 { font-size: 2rem; letter-spacing: 1px; margin-bottom: 20px; }
+
+    /* Picture space under the name */
+    .photo {
+      width: 200px; height: 200px;
+      margin: 0 auto 30px;
+      border-radius: 50%;
+      border: 4px solid #fff;
+      overflow: hidden;
+      background: rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; color: #f0d0d0;
+    }
+    .photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    .card {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+    .card h2 { margin-bottom: 14px; border-bottom: 2px solid #fff; padding-bottom: 6px; font-size: 1.3rem; }
+    .edu { margin-bottom: 12px; }
+    .edu .level { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: #f0c8c8; }
+    .edu .school { font-weight: 600; font-size: 1.05rem; }
+    .btn {
+      display: inline-block; margin-top: 10px; padding: 10px 22px;
+      background: #fff; color: #800000; text-decoration: none;
+      border-radius: 25px; font-weight: 600;
+    }
+    .btn:hover { background: #f0d0d0; }
+    footer { margin-top: 30px; font-size: 0.85rem; color: #f0c8c8; }
+  </style>
 </head>
 <body>
-  <header>
-    <h1>Your Name</h1>
-    <p>SCST1133 Data Engineering Ecosystem</p>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#work">Selected Work</a>
-      <a href="#reflection">Reflection</a>
-    </nav>
-  </header>
+  <div class="container">
+    <h1>NUR DANNYA BINTI ABDUL GHAFFAR</h1>
 
-  <main>
-    <section id="about">
-      <h2>Professional Profile</h2>
-      <p>Write a short professional introduction here.</p>
-    </section>
+    <!-- Put your photo in the same folder, name it photo.jpg, and it will show here -->
+    <div class="photo">
+      <img src="photo.jpg" alt="Nur Dannya" onerror="this.parentElement.textContent='Your photo here'">
+    </div>
 
-    <section id="work">
-      <h2>Selected Work</h2>
-      <article>
-        <h3>Design Thinking and Figma</h3>
-        <img src="images/project-screenshot.png"
-             alt="Screenshot of my Figma prototype">
-        <p>Explain the artifact and your contribution.</p>
-      </article>
-    </section>
+    <div class="card">
+      <h2>Education</h2>
+      <div class="edu">
+        <div class="level">Secondary School</div>
+        <div class="school">SM SAINS SELANGOR</div>
+      </div>
+      <div class="edu">
+        <div class="level">Foundation</div>
+        <div class="school">KOLEJ MATRIKULASI SELANGOR</div>
+      </div>
+      <div class="edu">
+        <div class="level">Degree</div>
+        <div class="school">UNIVERSITI TEKNOLOGI MALAYSIA (UTM)</div>
+        <div>Bachelor in Computer Science (Data Engineering)</div>
+      </div>
+    </div>
 
-    <section id="reflection">
-      <h2>Course Reflection</h2>
-      <p>Explain what you learned and what you would improve.</p>
-    </section>
-  </main>
+    <div class="card" style="text-align:center">
+      <h2 style="text-align:left">GitHub</h2>
+      <!-- Replace YOUR-USERNAME with your GitHub username -->
+      <a class="btn" href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener">Visit my GitHub</a>
+    </div>
 
-  <footer><p>© 2026 Your Name</p></footer>
+    <footer>&copy; 2026 Nur Dannya binti Abdul Ghaffar</footer>
+  </div>
 </body>
 </html>
