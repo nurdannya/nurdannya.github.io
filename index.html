@@ -185,5 +185,19 @@ header{padding-top:62px} footer{padding-bottom:50px}
   var board=document.getElementById('board'),svg=document.getElementById('strings');
   function draw(){
     var pins=[].slice.call(board.querySelectorAll('[data-pin]')),b=board.getBoundingClientRect(),d='';
-    svg.setAttribute('viewBox','0 0
+    svg.setAttribute('viewBox','0 0 '+b.width+' '+b.height);
+    var pts=pins.map(function(p){var r=p.getBoundingClientRect();return [r.left-b.left+r.width/2,r.top-b.top+r.height/2]});
+    for(var i=0;i<pts.length-1;i++){
+      var a=pts[i],c=pts[i+1],mx=(a[0]+c[0])/2,my=(a[1]+c[1])/2+Math.min(60,Math.abs(c[1]-a[1])*.12);
+      d+='<path d="M'+a[0]+' '+a[1]+' Q'+mx+' '+my+' '+c[0]+' '+c[1]+'"/>';
+    }
+    svg.innerHTML=d;
+  }
+  window.addEventListener('load',draw);window.addEventListener('resize',draw);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+  setTimeout(draw,600);
+})();
+</script>
+</body>
+</html>
 
