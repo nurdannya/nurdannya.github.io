@@ -3,201 +3,154 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nur Dannya | Case File Portfolio</title>
+<title>Nur Dannya | Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Caveat:wght@600&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --cream:#f3e9d6; --paper:#fbf5e8; --tan:#d9c3a0; --brown:#5a3a22; --dark:#3a2414;
-  --cork:#b98c5e; --thread:#b3261e; --ink:#2b1a0e;
-}
+:root{--navy:#0f2557;--royal:#2f6fe4;--sky:#8ec0ff;--p1:#e6f0ff;--p2:#d3e4ff;--p3:#bfd8ff;--ink:#0f2557;--bg:#0f2557}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--dark);color:var(--ink);font-family:'Libre Baskerville',Georgia,serif;line-height:1.7}
-.type{font-family:'Special Elite','Courier New',monospace}
-.hand{font-family:'Caveat',cursive}
-header{background:var(--dark);color:var(--cream);text-align:center;padding:48px 20px 40px;border-bottom:6px double var(--tan)}
-header h1{font:400 clamp(1.8rem,5vw,3rem)/1.2 'Special Elite','Courier New',monospace;margin:8px 0 4px;letter-spacing:.04em}
-header p{margin:0;color:var(--tan);font-size:.95rem}
-.lens{width:84px;height:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.7 'Nunito',system-ui,sans-serif}
+h1,h2{font-family:'Fredoka','Nunito',sans-serif;font-weight:600;margin:0}
+/* header */
+header{position:relative;overflow:hidden;text-align:center;color:#fff;padding:70px 20px 56px;background:linear-gradient(160deg,#1d4ed8,#0f2557 75%)}
+header h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.15;position:relative}
+header p{margin:10px 0 0;color:var(--sky);font-size:1.05rem;position:relative}
+.logo-piece{width:76px;height:76px;margin-bottom:8px;position:relative;color:#ffc93c}
+.fl{position:absolute;opacity:.5}
 /* board */
-.board{position:relative;max-width:1000px;margin:0 auto;padding:60px 24px 90px;
-  background:
-   radial-gradient(circle at 20% 30%,rgba(255,255,255,.07) 0 2px,transparent 3px) 0 0/34px 34px,
-   radial-gradient(circle at 70% 60%,rgba(0,0,0,.08) 0 2px,transparent 3px) 0 0/27px 27px,
-   var(--cork);
-  border:14px solid var(--brown);box-shadow:inset 0 0 60px rgba(60,30,10,.45)}
-#strings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;overflow:visible}
-#strings path{fill:none;stroke:var(--thread);stroke-width:2.6;stroke-linecap:round;filter:drop-shadow(1px 3px 2px rgba(0,0,0,.4))}
-.row{display:flex;flex-wrap:wrap;gap:60px 40px;justify-content:center;margin-bottom:70px;position:relative;z-index:2}
-.card{position:relative;background:var(--paper);padding:28px 26px 24px;width:100%;max-width:440px;
-  box-shadow:3px 6px 14px rgba(40,20,5,.4);background-image:repeating-linear-gradient(transparent 0 31px,rgba(90,58,34,.08) 31px 32px)}
-.card.wide{max-width:100%}
-.card:nth-child(odd){transform:rotate(-1.2deg)} .card:nth-child(even){transform:rotate(1.1deg)}
-.pin{position:absolute;top:-9px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#ff8b80,var(--thread) 60%,#6e130e);box-shadow:1px 3px 4px rgba(0,0,0,.5);z-index:6}
-.tag{position:absolute;top:-16px;right:18px;background:var(--tan);color:var(--dark);font:.8rem 'Special Elite',monospace;padding:2px 12px;transform:rotate(3deg);box-shadow:1px 2px 4px rgba(0,0,0,.3)}
-h2{font:400 1.45rem/1.2 'Special Elite','Courier New',monospace;margin:0 0 14px;color:var(--brown);border-bottom:2px dashed var(--tan);padding-bottom:8px}
+.board{max-width:980px;margin:48px auto 64px;padding:0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border-radius:26px;box-shadow:0 0 0 6px #1d3f8f,0 18px 40px rgba(0,0,0,.45)}
+.piece{position:relative;background:var(--c);padding:44px 38px;min-width:0}
+.piece h2{font-size:1.6rem;margin-bottom:14px;display:flex;align-items:center;gap:10px;color:var(--navy)}
+.hi{width:28px;height:28px;color:var(--a,var(--royal));flex:none}
+.kn,.nt{position:absolute;width:40px;height:40px;border-radius:50%;pointer-events:none}
+.kn{background:var(--c);z-index:3}
+.nt{background:var(--bg);z-index:2}
+.r{right:-20px;top:calc(50% - 20px)} .l{left:-20px;top:calc(50% - 20px)}
+.b{bottom:-20px;left:calc(50% - 20px)} .t{top:-20px;left:calc(50% - 20px)}
+.mo{display:none}
 /* profile */
-.profile{text-align:center;max-width:380px}
-.polaroid{background:#fff;padding:12px 12px 8px;margin:6px auto 14px;width:230px;box-shadow:2px 4px 10px rgba(0,0,0,.35);transform:rotate(-2deg)}
-.photo{width:100%;aspect-ratio:1;background:var(--tan);overflow:hidden;position:relative}
-.photo img{width:100%;height:100%;object-fit:cover;display:block}
-.photo .ph{position:absolute;inset:0;display:grid;place-items:center;font:2.6rem 'Special Elite',monospace;color:var(--brown);z-index:-1}
-.polaroid .hand{font-size:1.5rem;color:var(--brown);margin-top:4px}
-.profile h1{font:400 1.35rem/1.35 'Special Elite','Courier New',monospace;margin:4px 0;color:var(--dark)}
-.stamp{display:inline-block;border:3px solid var(--thread);color:var(--thread);font:1rem 'Special Elite',monospace;padding:2px 12px;transform:rotate(-6deg);margin-top:10px;opacity:.85;letter-spacing:.12em}
-.clip{position:absolute;top:-14px;left:22px;width:26px;height:60px;border:3px solid #8d96a0;border-radius:14px;transform:rotate(8deg);z-index:3}
+.profile{--c:var(--royal);color:#fff;text-align:center}
+.profile h1{font-size:1.45rem;line-height:1.3;margin-top:16px}
+.photo{width:210px;height:210px;margin:0 auto;border-radius:50%;border:6px solid #fff;background:var(--p2);position:relative;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo span{position:absolute;inset:0;display:grid;place-items:center;font:600 3.4rem 'Fredoka',sans-serif;color:var(--royal)}
+.about{--c:var(--p1)} .edu{--c:var(--p2)} .skills{--c:var(--p1)} .act{--c:var(--p3)} .cert{--c:var(--p2)} .contact{--c:var(--p1)} .done{--c:var(--p3)}
+.about p{margin:0 0 12px;font-size:1.05rem}
+.about p:first-of-type{font:600 1.35rem/1.4 'Fredoka',sans-serif;color:var(--royal)}
 /* education */
-.edu{display:flex;gap:16px;align-items:center;padding:12px 0;border-bottom:1px dotted var(--tan)}
-.edu:last-of-type{border:0}
-.logo{flex:none;width:64px;height:64px;background:#fff;border:2px solid var(--tan);display:grid;place-items:center;overflow:hidden;position:relative}
-.logo img{width:100%;height:100%;object-fit:contain;position:relative;background:#fff}
-.logo span{position:absolute;font:.8rem 'Special Elite',monospace;color:var(--brown)}
-.edu small{display:block;color:#7a5a3c;font-size:.78rem}
-.edu b{font-size:.92rem;line-height:1.35;display:block}
-.course{margin-top:12px;background:var(--cream);padding:10px 14px;border-left:5px solid var(--thread);font-size:.92rem}
+.row{display:flex;align-items:center;gap:16px;padding:10px 0}
+.lg{flex:none;width:64px;height:64px;border-radius:14px;background:#fff;position:relative;overflow:hidden;box-shadow:0 2px 0 rgba(15,37,87,.18)}
+.lg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:4px}
+.lg span{position:absolute;inset:0;display:grid;place-items:center;font:600 .85rem 'Fredoka',sans-serif;color:var(--royal)}
+.row small{display:block;color:#3d5a99;font-size:.8rem;line-height:1.3}
+.row b{display:block;line-height:1.35;font-size:.95rem}
+.course{margin-top:10px;background:var(--royal);color:#fff;border-radius:14px;padding:10px 16px;font-size:.92rem}
 /* skills */
-.skills{display:flex;flex-wrap:wrap;gap:12px}
-.skill{background:#fff;border:2px solid var(--brown);padding:6px 16px;font:1rem 'Special Elite',monospace;position:relative;color:var(--dark)}
-.skill:nth-child(odd){transform:rotate(-2deg)} .skill:nth-child(even){transform:rotate(2deg)}
-.skill::after{content:"EVIDENCE";position:absolute;top:-9px;right:-8px;background:var(--thread);color:#fff;font-size:.55rem;padding:0 5px;letter-spacing:.08em}
-.empty{color:#7a5a3c;font-style:italic;font-size:.92rem;margin:0}
-.dashbox{border:2px dashed var(--tan);padding:14px;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:22px 16px;padding-top:10px}
+.chip{position:relative;background:var(--k);color:#fff;font:500 1.1rem 'Fredoka',sans-serif;padding:10px 24px;border-radius:10px}
+.chip::before{content:"";position:absolute;top:-9px;left:calc(50% - 9px);width:18px;height:18px;border-radius:50%;background:var(--k)}
+.chip::after{content:"";position:absolute;right:-9px;top:calc(50% - 9px);width:18px;height:18px;border-radius:50%;background:var(--k)}
+.chip:nth-child(odd){--k:#2f6fe4}.chip:nth-child(even){--k:#1d4ed8}
+/* empty slots */
+.slot{border:3px dashed var(--a,#5b8fe0);border-radius:16px;padding:20px;display:flex;gap:14px;align-items:center;color:#2c4a8a;font-size:.95rem}
+.slot svg{flex:none;width:44px;height:44px;color:var(--a,#5b8fe0)}
 /* contact */
-.links a{display:flex;gap:12px;align-items:center;color:var(--dark);text-decoration:none;padding:9px 0;word-break:break-all;font-size:.9rem}
-.links a:hover,.links a:focus-visible{color:var(--thread);outline:none;text-decoration:underline}
-.links svg{flex:none;width:26px;height:26px}
-footer{background:var(--dark);color:var(--tan);text-align:center;padding:26px 16px;font-size:.85rem}
-.tape{position:fixed;left:0;right:0;height:22px;z-index:20;pointer-events:none;
-  background:repeating-linear-gradient(-45deg,#f2c200 0 22px,#1c1c1c 22px 44px);box-shadow:0 2px 6px rgba(0,0,0,.5)}
-.tape.t{top:0} .tape.b{bottom:0}
-header{padding-top:62px} footer{padding-bottom:50px}
-@media(max-width:640px){.board{padding:50px 14px 70px;border-width:8px}.row{gap:56px}.card{padding:24px 18px}}
+.links a{display:flex;align-items:center;gap:12px;padding:10px 0;color:var(--navy);text-decoration:none;font-weight:600;word-break:break-all;font-size:.95rem}
+.links a:hover,.links a:focus-visible{color:var(--royal);text-decoration:underline;outline:none}
+.links svg{flex:none;width:28px;height:28px}
+.done{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:var(--navy)}
+.done svg{width:64px;height:64px;color:var(--royal);margin-bottom:8px}
+.done p{margin:6px 0 0;font-size:.95rem}
+footer{text-align:center;color:var(--sky);padding:0 16px 40px;font-size:.9rem}
+@media(max-width:759px){
+  .grid{grid-template-columns:1fr}
+  .r,.l{display:none}.mo{display:block}
+  .piece{padding:44px 24px}
+}
+@media(min-width:760px){.mo{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="tape t" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="pz" viewBox="0 0 100 100"><path fill="currentColor" d="M20 20h22a14 14 0 1 1 28 0h22v22a14 14 0 1 0 0 28v22H70a14 14 0 1 0-28 0H20V70a14 14 0 1 1 0-28z"/></symbol>
+</defs></svg>
 
 <header>
-  <svg class="lens" viewBox="0 0 100 100" aria-hidden="true"><circle cx="40" cy="40" r="28" fill="rgba(243,233,214,.12)" stroke="#d9c3a0" stroke-width="7"/><path d="M62 62 L90 90" stroke="#d9c3a0" stroke-width="11" stroke-linecap="round"/><path d="M28 40c0-9 6-16 14-16M32 46c0-8 4-12 10-12M36 52c4 2 10 0 12-6" stroke="#d9c3a0" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/></svg>
-  <h1>CASE FILE: NUR DANNYA</h1>
-  <p>Follow the red strings to uncover the full story.</p>
+  <svg class="fl" style="color:#ffc93c;width:120px;height:120px;left:6%;top:14%;transform:rotate(-18deg)"><use href="#pz"/></svg>
+  <svg class="fl" style="color:#ff6b6b;width:80px;height:80px;left:22%;bottom:8%;transform:rotate(24deg)"><use href="#pz"/></svg>
+  <svg class="fl" style="color:#2ec4a6;width:140px;height:140px;right:5%;top:8%;transform:rotate(14deg)"><use href="#pz"/></svg>
+  <svg class="fl" style="color:#a78bfa;width:70px;height:70px;right:24%;bottom:10%;transform:rotate(-32deg)"><use href="#pz"/></svg>
+  <svg class="logo-piece" aria-hidden="true"><use href="#pz"/></svg>
+  <h1>Dannya's Portfolio</h1>
+  <p>Piece by piece, here is how it all fits together.</p>
 </header>
 
-<main class="board" id="board">
-  <svg id="strings" aria-hidden="true"></svg>
+<main class="board">
+<div class="grid">
 
-  <!-- Profile -->
-  <div class="row">
-    <section class="card profile" id="s-profile" aria-label="Profile">
-      <span class="pin" data-pin></span><span class="clip" aria-hidden="true"></span>
-      <div class="polaroid">
-        <div class="photo"><span class="ph">ND</span><img src="images/profile.jpg" alt="Photo of Nur Dannya" onerror="this.remove()"></div>
-        <div class="hand">The Detective</div>
-      </div>
-      <h1>NUR DANNYA BINTI ABDUL GHAFFAR</h1>
-      <span class="stamp">CONFIDENTIAL</span>
-    </section>
-  </div>
+  <section class="piece profile" aria-label="Profile">
+    <div class="photo"><span>ND</span><img src="images/profile.jpg" alt="Photo of Nur Dannya" onerror="this.remove()"></div>
+    <h1>NUR DANNYA BINTI ABDUL GHAFFAR</h1>
+    <i class="kn r"></i><i class="kn b"></i>
+  </section>
 
-  <!-- About -->
-  <div class="row">
-    <section class="card" id="s-about">
-      <span class="pin" data-pin></span><span class="tag">FILE 01</span>
-      <h2>About me</h2>
-      <p>I am Nur Dannya, a Computer Science (Data Engineering) student at Universiti Teknologi Malaysia. I enjoy tracing the clues hidden inside data and turning them into clear, useful solutions. I build with Java, Python, C++ and HTML, and I approach every problem the way a detective would: with curiosity, patience and attention to detail.</p>
-    </section>
-  </div>
+  <section class="piece about">
+    <h2><svg class="hi"><use href="#pz"/></svg>About me</h2>
+    <p>Hi, I'm Dannya! I'm a Computer Science student specialising in Data Engineering at UTM Johor Bahru.</p>
+    <p>Welcome to my little corner of the internet, where I share my projects, explore new ideas, and document my journey as I learn and grow.</p>
+    <i class="nt l"></i><i class="kn b"></i><i class="nt t mo"></i>
+  </section>
 
-  <!-- Education -->
-  <div class="row">
-    <section class="card" id="s-edu">
-      <span class="pin" data-pin></span><span class="tag">FILE 02</span>
-      <h2>EDUCATION</h2>
-      <div class="edu">
-        <div class="logo"><span>SMSS</span><img src="images/smss-logo.png" alt="SM Sains Selangor logo" onerror="this.remove()"></div>
-        <div><small>Secondary school</small><b>SM SAINS SELANGOR</b></div>
-      </div>
-      <div class="edu">
-        <div class="logo"><span>KMS</span><img src="images/kms-logo.png" alt="Kolej Matrikulasi Selangor logo" onerror="this.remove()"></div>
-        <div><small>Matriculation</small><b>KOLEJ MATRIKULASI SELANGOR</b></div>
-      </div>
-      <div class="edu">
-        <div class="logo"><span>UTM</span><img src="images/utm-logo.png" alt="Universiti Teknologi Malaysia logo" onerror="this.remove()"></div>
-        <div><small>Current</small><b>UNIVERSITI TEKNOLOGI MALAYSIA (UTM)</b></div>
-      </div>
-      <div class="course"><b>COURSE:</b> COMPUTER SCIENCE (DATA ENGINEERING)</div>
-    </section>
-  </div>
+  <section class="piece edu">
+    <h2><svg class="hi"><use href="#pz"/></svg>EDUCATION</h2>
+    <div class="row"><div class="lg"><span>SMSS</span><img src="images/smss-logo.png" alt="SM Sains Selangor logo" onerror="this.remove()"></div><div><small>Secondary school</small><b>SM SAINS SELANGOR</b></div></div>
+    <div class="row"><div class="lg"><span>KMS</span><img src="images/kms-logo.png" alt="Kolej Matrikulasi Selangor logo" onerror="this.remove()"></div><div><small>Matriculation</small><b>KOLEJ MATRIKULASI SELANGOR</b></div></div>
+    <div class="row"><div class="lg"><span>UTM</span><img src="images/utm-logo.png" alt="Universiti Teknologi Malaysia logo" onerror="this.remove()"></div><div><small>Current</small><b>UNIVERSITI TEKNOLOGI MALAYSIA (UTM)</b></div></div>
+    <div class="course"><b>COURSE:</b> COMPUTER SCIENCE (DATA ENGINEERING)</div>
+    <i class="nt t"></i><i class="kn r"></i><i class="kn b"></i>
+  </section>
 
-  <!-- Skills -->
-  <div class="row">
-    <section class="card" id="s-skills">
-      <span class="pin" data-pin></span><span class="tag">FILE 03</span>
-      <h2>Skills &amp; technologies</h2>
-      <div class="skills"><span class="skill">C++</span><span class="skill">Java</span><span class="skill">Python</span><span class="skill">HTML</span></div>
-    </section>
-  </div>
+  <section class="piece skills">
+    <h2><svg class="hi"><use href="#pz"/></svg>Skills &amp; technologies</h2>
+    <div class="chips"><span class="chip">C++</span><span class="chip">Java</span><span class="chip">Python</span><span class="chip">HTML</span></div>
+    <i class="nt t"></i><i class="nt l"></i><i class="kn b"></i>
+  </section>
 
-  <!-- Activities -->
-  <div class="row">
-    <section class="card" id="s-act">
-      <span class="pin" data-pin></span><span class="tag">FILE 04</span>
-      <h2>Activities &amp; projects</h2>
-      <div class="dashbox"><p class="empty">Cases are still being added. Check back soon for my latest projects and activities.</p></div>
-    </section>
-  </div>
+  <section class="piece act">
+    <h2><svg class="hi"><use href="#pz"/></svg>Activities &amp; projects</h2>
+    <div class="slot"><svg><use href="#pz"/></svg><span>No projects here yet. New pieces will snap into place soon.</span></div>
+    <i class="nt t"></i><i class="kn r"></i><i class="kn b"></i>
+  </section>
 
-  <!-- Certificates -->
-  <div class="row">
-    <section class="card" id="s-cert">
-      <span class="pin" data-pin></span><span class="tag">FILE 05</span>
-      <h2>Certification</h2>
-      <div class="dashbox"><p class="empty">No certificates filed yet. They will be pinned here as I earn them.</p></div>
-    </section>
-  </div>
+  <section class="piece cert">
+    <h2><svg class="hi"><use href="#pz"/></svg>Certification</h2>
+    <div class="slot"><svg><use href="#pz"/></svg><span>No certificates added yet. They will be placed here as I earn them.</span></div>
+    <i class="nt t"></i><i class="nt l"></i><i class="kn b"></i>
+  </section>
 
-  <!-- Contact -->
-  <div class="row">
-    <section class="card" id="s-contact">
-      <span class="pin" data-pin></span><span class="tag">FILE 06</span>
-      <h2>Connect with me</h2>
-      <div class="links">
-        <a href="mailto:nurdannya@gmail.com">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#5a3a22" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="M3 6.5l9 7 9-7"/></svg>
-          nurdannya@gmail.com</a>
-        <a href="https://www.linkedin.com/in/nurdannya" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="#5a3a22"><path d="M4.5 3a2 2 0 100 4 2 2 0 000-4zM3 9v12h3.1V9H3zm5.4 0v12h3.1v-6.3c0-1.7.8-2.7 2.2-2.7 1.3 0 1.9.9 1.9 2.7V21h3.1v-7c0-3-1.6-4.4-3.8-4.4-1.7 0-2.6.9-3.1 1.6V9H8.4z"/></svg>
-          www.linkedin.com/in/nurdannya</a>
-      </div>
-    </section>
-  </div>
+  <section class="piece contact">
+    <h2><svg class="hi"><use href="#pz"/></svg>Connect with me</h2>
+    <div class="links">
+      <a href="mailto:nurdannya@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="#2f6fe4" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.500l9 7 9-7"/></svg>nurdannya@gmail.com</a>
+      <a href="https://www.linkedin.com/in/nurdannya" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#2f6fe4"><path d="M4.500 3a2 2 0 100 4 2 2 0 000-4zM3 9v12h3.100V9H3zm5.400 0v12h3.100v-6.300c0-1.700.8-2.700 2.200-2.700 1.300 0 1.900.9 1.900 2.700V21h3.100v-7c0-3-1.600-4.400-3.800-4.400-1.700 0-2.600.9-3.100 1.600V9H8.400z"/></svg>www.linkedin.com/in/nurdannya</a>
+    </div>
+    <i class="nt t"></i><i class="kn b"></i>
+  </section>
+
+  <section class="piece done" aria-hidden="true">
+    <svg><use href="#pz"/></svg>
+    <h2>Puzzle complete</h2>
+    <p>Thanks for stopping by.</p>
+    <i class="nt t"></i>
+  </section>
+
+</div>
 </main>
-
-<footer class="type">CASE STATUS: OPEN &middot; &copy; Nur Dannya binti Abdul Ghaffar</footer>
-<div class="tape b" aria-hidden="true"></div>
-
-<script>
-(function(){
-  var board=document.getElementById('board'),svg=document.getElementById('strings');
-  function draw(){
-    var pins=[].slice.call(board.querySelectorAll('[data-pin]')),b=board.getBoundingClientRect(),d='';
-    svg.setAttribute('viewBox','0 0 '+b.width+' '+b.height);
-    var pts=pins.map(function(p){var r=p.getBoundingClientRect();return [r.left-b.left+r.width/2,r.top-b.top+r.height/2]});
-    for(var i=0;i<pts.length-1;i++){
-      var a=pts[i],c=pts[i+1],mx=(a[0]+c[0])/2,my=(a[1]+c[1])/2+Math.min(60,Math.abs(c[1]-a[1])*.12);
-      d+='<path d="M'+a[0]+' '+a[1]+' Q'+mx+' '+my+' '+c[0]+' '+c[1]+'"/>';
-    }
-    svg.innerHTML=d;
-  }
-  window.addEventListener('load',draw);window.addEventListener('resize',draw);
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
-  setTimeout(draw,600);
-})();
-</script>
+<footer>&copy; Nur Dannya binti Abdul Ghaffar</footer>
 </body>
 </html>
 
