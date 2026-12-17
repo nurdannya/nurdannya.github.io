@@ -22,7 +22,7 @@
   <svg class="logo-piece" aria-hidden="true"><use href="#pz"/></svg>
   <h1>Dannya's Portfolio</h1>
   <p>Piece by piece, here is how it all fits together.</p>
-  <nav class="nav" aria-label="Sections"><a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="education.html">Education</a><a href="index.html#skills">Skills</a><a href="activities.html">Activities</a><a href="certification.html">Certification</a><a href="contact.html">Connect</a></nav>
+  <nav class="nav" aria-label="Sections"><a href="index.html" aria-current="page">Home</a><a href="index.html#about">About</a><a href="index.html#education">Education</a><a href="index.html#skills">Skills</a><a href="activities.html">Activities</a><a href="certification.html">Certification</a><a href="index.html#contact">Connect</a></nav>
 </header>
 
 <main class="board">
@@ -34,46 +34,54 @@
     <i class="kn r"></i><i class="kn b"></i>
   </section>
 
-  <a class="piece about" href="about.html">
+  <!-- ===== ABOUT ME: edit the text below ===== -->
+  <section class="piece about" id="about">
     <h2><svg class="hi"><use href="#pz"/></svg>About me</h2>
     <p>Hi, I'm Dannya! I'm a Computer Science student specialising in Data Engineering at UTM Johor Bahru.</p>
     <p>Welcome to my little corner of the internet, where I share my projects, explore new ideas, and document my journey as I learn and grow.</p>
-    <span class="go">Open &rarr;</span><i class="nt l"></i><i class="kn b"></i><i class="nt t mo"></i>
-  </a>
+    <i class="nt l"></i><i class="kn b"></i><i class="nt t mo"></i>
+  </section>
 
-  <a class="piece edu" href="education.html">
+  <!-- ===== EDUCATION: edit the school names below ===== -->
+  <section class="piece edu" id="education">
     <h2><svg class="hi"><use href="#pz"/></svg>EDUCATION</h2>
     <div class="row"><div class="lg"><span>SMSS</span><img src="images/smss-logo.png" alt="SM Sains Selangor logo" onerror="this.remove()"></div><div><small>Secondary school</small><b>SM SAINS SELANGOR</b></div></div>
     <div class="row"><div class="lg"><span>KMS</span><img src="images/kms-logo.png" alt="Kolej Matrikulasi Selangor logo" onerror="this.remove()"></div><div><small>Matriculation</small><b>KOLEJ MATRIKULASI SELANGOR</b></div></div>
     <div class="row"><div class="lg"><span>UTM</span><img src="images/utm-logo.png" alt="Universiti Teknologi Malaysia logo" onerror="this.remove()"></div><div><small>Current</small><b>UNIVERSITI TEKNOLOGI MALAYSIA (UTM)</b></div></div>
     <div class="course"><b>COURSE:</b> COMPUTER SCIENCE (DATA ENGINEERING)</div>
-    <span class="go">Open &rarr;</span><i class="nt t"></i><i class="kn r"></i><i class="kn b"></i>
-  </a>
+    <i class="nt t"></i><i class="kn r"></i><i class="kn b"></i>
+  </section>
 
+  <!-- ===== SKILLS & TECHNOLOGIES: add or remove <span class="chip"> items ===== -->
   <section class="piece skills" id="skills">
     <h2><svg class="hi"><use href="#pz"/></svg>Skills &amp; technologies</h2>
     <div class="chips"><span class="chip">C++</span><span class="chip">Java</span><span class="chip">Python</span><span class="chip">HTML</span></div>
     <i class="nt t"></i><i class="nt l"></i><i class="kn b"></i>
   </section>
 
+  <!-- Clickable piece: opens activities.html -->
   <a class="piece act" href="activities.html">
     <h2><svg class="hi"><use href="#pz"/></svg>Activities &amp; projects</h2>
     <div class="slot"><svg><use href="#pz"/></svg><span>No projects here yet. New pieces will snap into place soon.</span></div>
     <span class="go">Open &rarr;</span><i class="nt t"></i><i class="kn r"></i><i class="kn b"></i>
   </a>
 
+  <!-- Clickable piece: opens certification.html -->
   <a class="piece cert" href="certification.html">
     <h2><svg class="hi"><use href="#pz"/></svg>Certification</h2>
     <div class="slot"><svg><use href="#pz"/></svg><span>No certificates added yet. They will be placed here as I earn them.</span></div>
     <span class="go">Open &rarr;</span><i class="nt t"></i><i class="nt l"></i><i class="kn b"></i>
   </a>
 
-  <a class="piece contact" href="contact.html">
+  <!-- ===== CONNECT WITH ME: edit the email or LinkedIn link below ===== -->
+  <section class="piece contact" id="contact">
     <h2><svg class="hi"><use href="#pz"/></svg>Connect with me</h2>
-    <div class="pv"><svg viewBox="0 0 24 24" fill="none" stroke="#2f6fe4" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.5l9 7 9-7"/></svg>nurdannya@gmail.com</div>
-    <div class="pv"><svg viewBox="0 0 24 24" fill="#2f6fe4"><path d="M4.5 3a2 2 0 100 4 2 2 0 000-4zM3 9v12h3.1V9H3zm5.4 0v12h3.1v-6.3c0-1.7.8-2.7 2.2-2.7 1.3 0 1.9.9 1.9 2.7V21h3.1v-7c0-3-1.6-4.4-3.8-4.4-1.7 0-2.6.9-3.1 1.6V9H8.4z"/></svg>www.linkedin.com/in/nurdannya</div>
-    <span class="go">Open &rarr;</span><i class="nt t"></i><i class="kn b"></i>
-  </a>
+    <div class="links">
+      <a href="mailto:nurdannya@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="#2f6fe4" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.5l9 7 9-7"/></svg>nurdannya@gmail.com</a>
+      <a href="https://www.linkedin.com/in/nurdannya" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#2f6fe4"><path d="M4.5 3a2 2 0 100 4 2 2 0 000-4zM3 9v12h3.1V9H3zm5.4 0v12h3.1v-6.3c0-1.7.8-2.7 2.2-2.7 1.3 0 1.9.9 1.9 2.7V21h3.1v-7c0-3-1.6-4.4-3.8-4.4-1.7 0-2.6.9-3.1 1.6V9H8.4z"/></svg>www.linkedin.com/in/nurdannya</a>
+    </div>
+    <i class="nt t"></i><i class="kn b"></i>
+  </section>
 
   <section class="piece done" aria-hidden="true">
     <svg><use href="#pz"/></svg>
