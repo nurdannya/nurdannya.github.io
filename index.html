@@ -7,72 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--navy:#0f2557;--royal:#2f6fe4;--sky:#8ec0ff;--p1:#e6f0ff;--p2:#d3e4ff;--p3:#bfd8ff;--ink:#0f2557;--bg:#0f2557}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.7 'Nunito',system-ui,sans-serif}
-h1,h2{font-family:'Fredoka','Nunito',sans-serif;font-weight:600;margin:0}
-/* header */
-header{position:relative;overflow:hidden;text-align:center;color:#fff;padding:70px 20px 56px;background:linear-gradient(160deg,#1d4ed8,#0f2557 75%)}
-header h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.15;position:relative}
-header p{margin:10px 0 0;color:var(--sky);font-size:1.05rem;position:relative}
-.logo-piece{width:76px;height:76px;margin-bottom:8px;position:relative;color:#ffc93c}
-.fl{position:absolute;opacity:.5}
-/* board */
-.board{max-width:980px;margin:48px auto 64px;padding:0 16px}
-.grid{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border-radius:26px;box-shadow:0 0 0 6px #1d3f8f,0 18px 40px rgba(0,0,0,.45)}
-.piece{position:relative;background:var(--c);padding:44px 38px;min-width:0}
-.piece h2{font-size:1.6rem;margin-bottom:14px;display:flex;align-items:center;gap:10px;color:var(--navy)}
-.hi{width:28px;height:28px;color:var(--a,var(--royal));flex:none}
-.kn,.nt{position:absolute;width:40px;height:40px;border-radius:50%;pointer-events:none}
-.kn{background:var(--c);z-index:3}
-.nt{background:var(--bg);z-index:2}
-.r{right:-20px;top:calc(50% - 20px)} .l{left:-20px;top:calc(50% - 20px)}
-.b{bottom:-20px;left:calc(50% - 20px)} .t{top:-20px;left:calc(50% - 20px)}
-.mo{display:none}
-/* profile */
-.profile{--c:var(--royal);color:#fff;text-align:center}
-.profile h1{font-size:1.45rem;line-height:1.3;margin-top:16px}
-.photo{width:210px;height:210px;margin:0 auto;border-radius:50%;border:6px solid #fff;background:var(--p2);position:relative;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.3)}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.photo span{position:absolute;inset:0;display:grid;place-items:center;font:600 3.4rem 'Fredoka',sans-serif;color:var(--royal)}
-.about{--c:var(--p1)} .edu{--c:var(--p2)} .skills{--c:var(--p1)} .act{--c:var(--p3)} .cert{--c:var(--p2)} .contact{--c:var(--p1)} .done{--c:var(--p3)}
-.about p{margin:0 0 12px;font-size:1.05rem}
-.about p:first-of-type{font:600 1.35rem/1.4 'Fredoka',sans-serif;color:var(--royal)}
-/* education */
-.row{display:flex;align-items:center;gap:16px;padding:10px 0}
-.lg{flex:none;width:64px;height:64px;border-radius:14px;background:#fff;position:relative;overflow:hidden;box-shadow:0 2px 0 rgba(15,37,87,.18)}
-.lg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:4px}
-.lg span{position:absolute;inset:0;display:grid;place-items:center;font:600 .85rem 'Fredoka',sans-serif;color:var(--royal)}
-.row small{display:block;color:#3d5a99;font-size:.8rem;line-height:1.3}
-.row b{display:block;line-height:1.35;font-size:.95rem}
-.course{margin-top:10px;background:var(--royal);color:#fff;border-radius:14px;padding:10px 16px;font-size:.92rem}
-/* skills */
-.chips{display:flex;flex-wrap:wrap;gap:22px 16px;padding-top:10px}
-.chip{position:relative;background:var(--k);color:#fff;font:500 1.1rem 'Fredoka',sans-serif;padding:10px 24px;border-radius:10px}
-.chip::before{content:"";position:absolute;top:-9px;left:calc(50% - 9px);width:18px;height:18px;border-radius:50%;background:var(--k)}
-.chip::after{content:"";position:absolute;right:-9px;top:calc(50% - 9px);width:18px;height:18px;border-radius:50%;background:var(--k)}
-.chip:nth-child(odd){--k:#2f6fe4}.chip:nth-child(even){--k:#1d4ed8}
-/* empty slots */
-.slot{border:3px dashed var(--a,#5b8fe0);border-radius:16px;padding:20px;display:flex;gap:14px;align-items:center;color:#2c4a8a;font-size:.95rem}
-.slot svg{flex:none;width:44px;height:44px;color:var(--a,#5b8fe0)}
-/* contact */
-.links a{display:flex;align-items:center;gap:12px;padding:10px 0;color:var(--navy);text-decoration:none;font-weight:600;word-break:break-all;font-size:.95rem}
-.links a:hover,.links a:focus-visible{color:var(--royal);text-decoration:underline;outline:none}
-.links svg{flex:none;width:28px;height:28px}
-.done{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:var(--navy)}
-.done svg{width:64px;height:64px;color:var(--royal);margin-bottom:8px}
-.done p{margin:6px 0 0;font-size:.95rem}
-footer{text-align:center;color:var(--sky);padding:0 16px 40px;font-size:.9rem}
-@media(max-width:759px){
-  .grid{grid-template-columns:1fr}
-  .r,.l{display:none}.mo{display:block}
-  .piece{padding:44px 24px}
-}
-@media(min-width:760px){.mo{display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -87,59 +22,58 @@ footer{text-align:center;color:var(--sky);padding:0 16px 40px;font-size:.9rem}
   <svg class="logo-piece" aria-hidden="true"><use href="#pz"/></svg>
   <h1>Dannya's Portfolio</h1>
   <p>Piece by piece, here is how it all fits together.</p>
+  <nav class="nav" aria-label="Sections"><a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="education.html">Education</a><a href="index.html#skills">Skills</a><a href="activities.html">Activities</a><a href="certification.html">Certification</a><a href="contact.html">Connect</a></nav>
 </header>
 
 <main class="board">
 <div class="grid">
 
   <section class="piece profile" aria-label="Profile">
-    <div class="photo"><span>ND</span><img src="profile.jpg" alt="Photo of Nur Dannya" onerror="this.remove()"></div>
+    <div class="photo"><span>ND</span><img src="images/profile.jpg" alt="Photo of Nur Dannya" onerror="this.remove()"></div>
     <h1>NUR DANNYA BINTI ABDUL GHAFFAR</h1>
     <i class="kn r"></i><i class="kn b"></i>
   </section>
 
-  <section class="piece about">
+  <a class="piece about" href="about.html">
     <h2><svg class="hi"><use href="#pz"/></svg>About me</h2>
     <p>Hi, I'm Dannya! I'm a Computer Science student specialising in Data Engineering at UTM Johor Bahru.</p>
     <p>Welcome to my little corner of the internet, where I share my projects, explore new ideas, and document my journey as I learn and grow.</p>
-    <i class="nt l"></i><i class="kn b"></i><i class="nt t mo"></i>
-  </section>
+    <span class="go">Open &rarr;</span><i class="nt l"></i><i class="kn b"></i><i class="nt t mo"></i>
+  </a>
 
-  <section class="piece edu">
+  <a class="piece edu" href="education.html">
     <h2><svg class="hi"><use href="#pz"/></svg>EDUCATION</h2>
-    <div class="row"><div class="lg"><span>SMSS</span><img src="smss-logo.jpg" alt="SM Sains Selangor logo" onerror="this.remove()"></div><div><small>Secondary school</small><b>SM SAINS SELANGOR</b></div></div>
-    <div class="row"><div class="lg"><span>KMS</span><img src="kms-logo.png" alt="Kolej Matrikulasi Selangor logo" onerror="this.remove()"></div><div><small>Matriculation</small><b>KOLEJ MATRIKULASI SELANGOR</b></div></div>
-    <div class="row"><div class="lg"><span>UTM</span><img src="utm-logo.png" alt="Universiti Teknologi Malaysia logo" onerror="this.remove()"></div><div><small>Current</small><b>UNIVERSITI TEKNOLOGI MALAYSIA (UTM)</b></div></div>
+    <div class="row"><div class="lg"><span>SMSS</span><img src="images/smss-logo.png" alt="SM Sains Selangor logo" onerror="this.remove()"></div><div><small>Secondary school</small><b>SM SAINS SELANGOR</b></div></div>
+    <div class="row"><div class="lg"><span>KMS</span><img src="images/kms-logo.png" alt="Kolej Matrikulasi Selangor logo" onerror="this.remove()"></div><div><small>Matriculation</small><b>KOLEJ MATRIKULASI SELANGOR</b></div></div>
+    <div class="row"><div class="lg"><span>UTM</span><img src="images/utm-logo.png" alt="Universiti Teknologi Malaysia logo" onerror="this.remove()"></div><div><small>Current</small><b>UNIVERSITI TEKNOLOGI MALAYSIA (UTM)</b></div></div>
     <div class="course"><b>COURSE:</b> COMPUTER SCIENCE (DATA ENGINEERING)</div>
-    <i class="nt t"></i><i class="kn r"></i><i class="kn b"></i>
-  </section>
+    <span class="go">Open &rarr;</span><i class="nt t"></i><i class="kn r"></i><i class="kn b"></i>
+  </a>
 
-  <section class="piece skills">
+  <section class="piece skills" id="skills">
     <h2><svg class="hi"><use href="#pz"/></svg>Skills &amp; technologies</h2>
     <div class="chips"><span class="chip">C++</span><span class="chip">Java</span><span class="chip">Python</span><span class="chip">HTML</span></div>
     <i class="nt t"></i><i class="nt l"></i><i class="kn b"></i>
   </section>
 
-  <section class="piece act">
+  <a class="piece act" href="activities.html">
     <h2><svg class="hi"><use href="#pz"/></svg>Activities &amp; projects</h2>
     <div class="slot"><svg><use href="#pz"/></svg><span>No projects here yet. New pieces will snap into place soon.</span></div>
-    <i class="nt t"></i><i class="kn r"></i><i class="kn b"></i>
-  </section>
+    <span class="go">Open &rarr;</span><i class="nt t"></i><i class="kn r"></i><i class="kn b"></i>
+  </a>
 
-  <section class="piece cert">
+  <a class="piece cert" href="certification.html">
     <h2><svg class="hi"><use href="#pz"/></svg>Certification</h2>
     <div class="slot"><svg><use href="#pz"/></svg><span>No certificates added yet. They will be placed here as I earn them.</span></div>
-    <i class="nt t"></i><i class="nt l"></i><i class="kn b"></i>
-  </section>
+    <span class="go">Open &rarr;</span><i class="nt t"></i><i class="nt l"></i><i class="kn b"></i>
+  </a>
 
-  <section class="piece contact">
+  <a class="piece contact" href="contact.html">
     <h2><svg class="hi"><use href="#pz"/></svg>Connect with me</h2>
-    <div class="links">
-      <a href="mailto:nurdannya@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="#2f6fe4" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.500l9 7 9-7"/></svg>nurdannya@gmail.com</a>
-      <a href="https://www.linkedin.com/in/nurdannya" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#2f6fe4"><path d="M4.500 3a2 2 0 100 4 2 2 0 000-4zM3 9v12h3.100V9H3zm5.400 0v12h3.100v-6.300c0-1.700.8-2.700 2.200-2.700 1.300 0 1.900.9 1.900 2.700V21h3.100v-7c0-3-1.600-4.400-3.800-4.400-1.700 0-2.600.9-3.100 1.600V9H8.400z"/></svg>www.linkedin.com/in/nurdannya</a>
-    </div>
-    <i class="nt t"></i><i class="kn b"></i>
-  </section>
+    <div class="pv"><svg viewBox="0 0 24 24" fill="none" stroke="#2f6fe4" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.5l9 7 9-7"/></svg>nurdannya@gmail.com</div>
+    <div class="pv"><svg viewBox="0 0 24 24" fill="#2f6fe4"><path d="M4.5 3a2 2 0 100 4 2 2 0 000-4zM3 9v12h3.1V9H3zm5.4 0v12h3.1v-6.3c0-1.7.8-2.7 2.2-2.7 1.3 0 1.9.9 1.9 2.7V21h3.1v-7c0-3-1.6-4.4-3.8-4.4-1.7 0-2.6.9-3.1 1.6V9H8.4z"/></svg>www.linkedin.com/in/nurdannya</div>
+    <span class="go">Open &rarr;</span><i class="nt t"></i><i class="kn b"></i>
+  </a>
 
   <section class="piece done" aria-hidden="true">
     <svg><use href="#pz"/></svg>
