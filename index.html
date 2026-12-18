@@ -7,168 +7,208 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Lora:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--veil:rgba(243,232,210,0);--bgv:rgba(243,232,210,.35);--bg:#f3e8d2;--card:#fffaf0;--ink:#4a2f1d;--mute:#7a604c;--acc:#7b4a2a;--line:#d8c3a0;--string:#b3322b;--onacc:#fffaf0;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+:root{--veil:rgba(243,232,210,0);--bgv:rgba(243,232,210,.35);--bg:#f3e8d2;--card:#fffaf0;--ink:#4a2f1d;--mute:#7a604c;--acc:#7b4a2a;--line:#d8c3a0;--string:#b3322b;--onacc:#fffaf0;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--veil:rgba(35,24,18,.6);--bgv:rgba(35,24,18,.65);--bg:#231812;--card:#33241b;--ink:#f1e4cf;--mute:#bfa88f;--acc:#d9a273;--line:#4d392b;--string:#e0665e;--onacc:#231812;color-scheme:dark}}
 :root[data-theme="dark"]{--veil:rgba(35,24,18,.6);--bgv:rgba(35,24,18,.65);--bg:#231812;--card:#33241b;--ink:#f1e4cf;--mute:#bfa88f;--acc:#d9a273;--line:#4d392b;--string:#e0665e;--onacc:#231812;color-scheme:dark}
 *{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:linear-gradient(var(--bgv),var(--bgv)),url("IMAGE_DATA_HERE") repeat;background-color:var(--bg);color:var(--ink);font:17px/1.65 Lora,Georgia,serif;transition:background .3s,color .3s}
+body{margin:0;background:linear-gradient(var(--bgv),var(--bgv)),url("IMAGE_DATA_HERE") repeat;background-color:var(--bg);color:var(--ink);font:17px/1.65 Lora,Georgia,serif}
 h1,h2,h3,.tw{font-family:"Special Elite","Courier New",monospace;font-weight:400}
 button{font:inherit;cursor:pointer;color:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .top{display:flex;justify-content:space-between;align-items:flex-start;padding:16px 20px;gap:12px}
-.logo{border:0;background:none;padding:0;display:block;line-height:0}
-.logo svg,.logo img{width:64px;height:64px;border-radius:12px;object-fit:contain}
 .brand{display:flex;align-items:center;gap:12px}
+.logo{display:block;line-height:0}.logo svg,.logo img{width:64px;height:64px;border-radius:12px;object-fit:contain}
 .bn{font-size:clamp(18px,4.5vw,28px);color:var(--acc);letter-spacing:.04em}
 .tools{display:flex;gap:10px;align-items:center}
 .ic{width:44px;height:44px;border-radius:50%;border:2px solid var(--acc);background:var(--card);display:grid;place-items:center;color:var(--acc);text-decoration:none;font-size:20px}
-.ic:hover{background:var(--acc);color:var(--onacc)}
-.ic svg{width:22px;height:22px;fill:currentColor}
+.ic:hover{background:var(--acc);color:var(--onacc)}.ic svg{width:22px;height:22px;fill:currentColor}
 main{max-width:980px;margin:0 auto;padding:0 20px 60px}
-.hero{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:24px;row-gap:4px;align-items:center;padding:8px 0 28px}
-.hero .photo{grid-row:1/3}
-.hero>div{grid-column:2;grid-row:1/3;align-self:center}
-.photo{width:132px;height:132px;border-radius:50%;border:4px solid var(--acc);background:var(--card);display:grid;place-items:center;font:34px "Special Elite",monospace;color:var(--acc);overflow:hidden;padding:0;box-shadow:0 0 0 6px var(--bg),0 0 0 9px var(--string)}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:24px;align-items:center;padding:8px 0 28px}
+.photo{width:132px;height:132px;border-radius:50%;border:4px solid var(--acc);background:var(--card);display:grid;place-items:center;font:34px "Special Elite",monospace;color:var(--acc);overflow:hidden;box-shadow:0 0 0 6px var(--bg),0 0 0 9px var(--string)}
 .photo img{width:100%;height:100%;object-fit:cover}
 h1{font-size:clamp(26px,5vw,42px);line-height:1.15;margin:0}
 .stamp{display:inline-block;border:3px double var(--string);color:var(--string);padding:1px 12px;transform:rotate(-6deg);font:19px "Special Elite",monospace;margin-bottom:10px}
 .tag{min-height:1.7em;color:var(--acc);margin:8px 0 0;font-family:"Special Elite",monospace}
-.tag::after{content:"▍";animation:blink 1s steps(2) infinite}
-@keyframes blink{50%{opacity:0}}
+.tag::after{content:"▍";animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}
 .board{position:relative;background:linear-gradient(var(--veil),var(--veil)),url("IMAGE_DATA_HERE") center/cover;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px 22px;padding:30px 20px;border:2px dashed var(--line);border-radius:6px}
-.strings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+.strings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .strings polyline{fill:none;stroke:var(--string);stroke-width:2.5;stroke-dasharray:7 5;opacity:.85}
 .sec{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:3px;padding:26px 18px 18px;text-align:left;box-shadow:3px 4px 0 var(--line);transition:transform .2s}
-.sec:nth-child(odd){transform:rotate(-1.2deg)}
-.sec:nth-child(even){transform:rotate(1deg)}
-.sec:hover{transform:rotate(0) translateY(-5px)}
+.sec:nth-child(odd){transform:rotate(-1.2deg)}.sec:nth-child(even){transform:rotate(1deg)}.sec:hover{transform:rotate(0) translateY(-5px)}
 .sec::before{content:"";position:absolute;top:-8px;left:50%;width:15px;height:15px;margin-left:-8px;border-radius:50%;background:var(--string)}
-.sec h3{margin:0 0 4px;font-size:20px}
+.sec h3{margin:0 0 4px;font-size:20px}.sec span{color:var(--mute);font-size:15px}
 .sec .em{width:34px;height:34px;display:block;margin-bottom:6px;fill:none;stroke:var(--acc);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.sec span{color:var(--mute);font-size:15px}
 .sec[aria-pressed="true"]{border-color:var(--acc);box-shadow:3px 4px 0 var(--acc)}
-.panel,.page{margin-top:30px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:4px;padding:22px 24px;animation:in .25s}
-@keyframes in{from{opacity:0;transform:translateY(8px)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.panel,.page{margin-top:30px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:4px;padding:22px 24px}
 .panel h2,.page h1{margin:0 0 10px;font-size:26px}
-.c{min-height:60px;max-width:70ch}
-.c p{margin:0 0 10px}
-.c[contenteditable="true"]{outline:2px dashed var(--acc);outline-offset:6px;border-radius:2px}
-.c a{color:var(--acc)}
-.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.c{max-width:70ch}.c p{margin:0 0 10px}.c a{color:var(--acc)}
+.bar{display:flex;gap:10px;margin-top:16px}
 .btn{border:2px solid var(--acc);background:none;color:var(--acc);padding:7px 16px;border-radius:999px}
 .btn.fill{background:var(--acc);color:var(--onacc)}
 .chips{display:flex;gap:10px;flex-wrap:wrap;padding:0;list-style:none}
 .chips li{border:2px solid var(--acc);border-radius:999px;padding:3px 16px}
-.sch{display:flex;gap:16px;align-items:center;margin-bottom:16px}
-.sch p{margin:0}
-.lg{flex:none;width:76px;height:76px;border:2px dashed var(--acc);border-radius:12px;background:var(--bg);display:grid;place-items:center;font:15px "Special Elite",monospace;color:var(--acc);padding:4px}
-.lg img{width:100%;height:100%;object-fit:contain}
+.sch{display:flex;gap:16px;align-items:center;margin-bottom:16px}.sch p{margin:0}
+.lg{position:relative;flex:none;width:76px;height:76px;border:2px dashed var(--acc);border-radius:12px;background:var(--bg);display:grid;place-items:center;font:15px "Special Elite",monospace;color:var(--acc)}
+.lg::before{content:attr(data-n)}.lg img{position:absolute;inset:0;width:100%;height:100%;padding:4px;object-fit:contain;background:var(--bg);border-radius:10px}
 .hide{display:none!important}
 @media (max-width:560px){.sec:nth-child(n){transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="brand"><button class="logo" id="logo" title="UTM logo (click to upload your own)" aria-label="UTM logo, click to upload your own"></button><span class="bn tw">NUR DANNYA</span></div>
+  <div class="brand"><span class="logo" id="logo"></span><span class="bn tw" id="short"></span></div>
   <div class="tools">
-    <a class="ic" href="https://www.linkedin.com/in/nurdannya" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11.5H3V9.75Zm6.5 0h3.8v1.6h.1c.6-1 1.9-1.9 3.8-1.9 4 0 4.8 2.6 4.8 6v5.8h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7v5.2h-4V9.75Z"/></svg></a>
-    <a class="ic" href="mailto:nurdannya@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4.5 7v.1L12 12.4 19.5 7.1V7L12 12.2Z" fill-rule="evenodd"/><path d="M3.5 6.5 12 12.5l8.5-6"/></svg></a>
+    <a class="ic" id="li" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11.5H3V9.75Zm6.5 0h3.8v1.6h.1c.6-1 1.9-1.9 3.8-1.9 4 0 4.8 2.6 4.8 6v5.8h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7v5.2h-4V9.75Z"/></svg></a>
+    <a class="ic" id="em" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4.5 7v.1L12 12.4 19.5 7.1V7L12 12.2Z" fill-rule="evenodd"/><path d="M3.5 6.5 12 12.5l8.5-6"/></svg></a>
     <button class="ic" id="mode" aria-label="Switch between dark and bright mode"></button>
   </div>
 </header>
 <main>
   <section id="home">
     <div class="hero">
-      <button class="photo" id="photo" aria-label="Profile photo, click to upload your own">ND</button>
-      <div><span class="stamp">PORTFOLIO</span><h1>NUR DANNYA BINTI ABDUL GHAFFAR</h1><p class="tag" id="tag"></p></div>
+      <div class="photo" id="photo">ND</div>
+      <div><span class="stamp" id="stamp"></span><h1 id="full"></h1><p class="tag" id="tag"></p></div>
     </div>
     <div class="board" id="board"></div>
-    <div class="panel hide" id="panel" aria-live="polite"></div>
+    <div class="panel hide" id="panel"></div>
   </section>
   <section id="page" class="hide"></section>
 </main>
-<input type="file" id="file" accept="image/*" class="hide">
-<input type="file" id="lgfile" accept="image/*" class="hide">
+
+<script>var SECTIONS = {};</script>
+
 <script>
-const S={
-about:{t:"About Me",d:"Who I am",h:"<p>Hi, I’m Dannya! I’m a Computer Science student specialising in Data Engineering at UTM Johor Bahru.</p><p>Welcome to my little corner of the internet, where I share my projects, explore new ideas, and document my journey as I learn and grow.</p>"},
-education:{t:"Education",d:"Where I studied",h:"<div class='sch'><button class='lg' data-k='utm' data-n='UTM' aria-label='UTM logo, click to upload'></button><p><b>UNIVERSITI TEKNOLOGI MALAYSIA (UTM)</b><br>Bachelor in Computer Science (Data Engineering)</p></div><div class='sch'><button class='lg' data-k='kms' data-n='KMS' aria-label='KMS logo, click to upload'></button><p><b>KOLEJ MATRIKULASI SELANGOR</b><br>Foundation</p></div><div class='sch'><button class='lg' data-k='smss' data-n='SMSS' aria-label='SMSS logo, click to upload'></button><p><b>SEKOLAH MENENGAH SAINS SELANGOR</b><br>Secondary school</p></div>"},
-skills:{t:"Skills & Technologies",d:"What I work with",h:"<ul class='chips'><li>Java</li><li>Python</li><li>C++</li><li>HTML</li></ul>"},
-activities:{t:"Activities & Projects",d:"What I’ve built and joined",h:"<p>This page is ready for your activities and projects. Press Edit to add each one with a short description.</p><p><b>Project name</b><br>What it is, what you used and what you learned.</p>"},
-certificates:{t:"Certificates",d:"What I’ve earned",h:"<p>Press Edit to list your certificates here, with the issuer and year.</p>"},
-connect:{t:"Connect With Me",d:"Say hello",h:"<p>Email: <a href='mailto:nurdannya@gmail.com'>nurdannya@gmail.com</a></p><p>LinkedIn: <a href='https://www.linkedin.com/in/nurdannya' target='_blank' rel='noopener'>linkedin.com/in/nurdannya</a></p>"}
+/* ===== EDIT: sections/hero.js ===== */
+var HERO = {
+  fullName: "NUR DANNYA BINTI ABDUL GHAFFAR",
+  shortName: "NUR DANNYA",
+  stamp: "PORTFOLIO",
+  lines: ["A Computer Science student", "Specialising in Data Engineering"],
+  email: "nurdannya@gmail.com",
+  linkedin: "https://www.linkedin.com/in/nurdannya"
 };
-const $=s=>document.querySelector(s), ids=Object.keys(S);
-let saved={};
-const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
-const put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-try{saved=JSON.parse(get("nd-sections")||"{}")}catch(e){}
-if(saved.education&&!saved.education.includes("data-k"))delete saved.education;
-const body=id=>saved[id]||S[id].h;
+</script>
 
-// theme
-const root=document.documentElement,modeBtn=$("#mode");
-function theme(){return root.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}
-function paintMode(){modeBtn.textContent=theme()==="dark"?"☀":"☾"}
+<script>
+/* ===== EDIT: sections/about.js ===== */
+SECTIONS.about = {
+  title: "About Me",
+  desc: "Who I am",
+  content: `
+<p>Hi, I’m Dannya! I’m a Computer Science student specialising in Data Engineering at UTM Johor Bahru.</p>
+<p>Welcome to my little corner of the internet, where I share my projects, explore new ideas, and document my journey as I learn and grow.</p>
+`};
+</script>
+
+<script>
+/* ===== EDIT: sections/education.js ===== */
+SECTIONS.education = {
+  title: "Education",
+  desc: "Where I studied",
+  content: `
+<div class="sch"><span class="lg" data-n="UTM"><img src="assets/logos/utm.png" alt="UTM logo" onerror="this.remove()"></span>
+<p><b>UNIVERSITI TEKNOLOGI MALAYSIA (UTM)</b><br>Bachelor in Computer Science (Data Engineering)</p></div>
+
+<div class="sch"><span class="lg" data-n="KMS"><img src="assets/logos/kms.png" alt="KMS logo" onerror="this.remove()"></span>
+<p><b>KOLEJ MATRIKULASI SELANGOR</b><br>Foundation</p></div>
+
+<div class="sch"><span class="lg" data-n="SMSS"><img src="assets/logos/smss.png" alt="SMSS logo" onerror="this.remove()"></span>
+<p><b>SEKOLAH MENENGAH SAINS SELANGOR</b><br>Secondary school</p></div>
+`};
+</script>
+
+<script>
+/* ===== EDIT: sections/skills.js ===== */
+SECTIONS.skills = {
+  title: "Skills & Technologies",
+  desc: "What I work with",
+  content: `
+<ul class="chips">
+  <li>Java</li>
+  <li>Python</li>
+  <li>C++</li>
+  <li>HTML</li>
+</ul>
+`};
+</script>
+
+<script>
+/* ===== EDIT: sections/activities.js ===== */
+SECTIONS.activities = {
+  title: "Activities & Projects",
+  desc: "What I’ve built and joined",
+  content: `
+<p><b>Project name</b><br>What it is, what you used and what you learned.</p>
+`};
+</script>
+
+<script>
+/* ===== EDIT: sections/certificates.js ===== */
+SECTIONS.certificates = {
+  title: "Certificates",
+  desc: "What I’ve earned",
+  content: `
+<p><b>Certificate name</b><br>Issuer, year.</p>
+`};
+</script>
+
+<script>
+/* ===== EDIT: sections/connect.js ===== */
+SECTIONS.connect = {
+  title: "Connect With Me",
+  desc: "Say hello",
+  content: `
+<p>Email: <a href="mailto:nurdannya@gmail.com">nurdannya@gmail.com</a></p>
+<p>LinkedIn: <a href="https://www.linkedin.com/in/nurdannya" target="_blank" rel="noopener">linkedin.com/in/nurdannya</a></p>
+`};
+</script>
+
+<script>
+const $=s=>document.querySelector(s), ids=["about","education","skills","activities","certificates","connect"];
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}}, put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+
+// header and hero text come from the hero block above
+$("#short").textContent=HERO.shortName;$("#full").textContent=HERO.fullName;$("#stamp").textContent=HERO.stamp;
+$("#li").href=HERO.linkedin;$("#em").href="mailto:"+HERO.email;
+function pic(el,src,fallback){const i=new Image();i.alt="";i.onload=()=>el.replaceChildren(i);i.src=src;if(fallback)el.innerHTML=fallback}
+pic($("#logo"),"assets/logos/utm.png",'<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#7b4a2a"/><text x="32" y="40" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="22" fill="#fffaf0">UTM</text></svg>');
+pic($("#photo"),"assets/profile.jpg");
+
+// light and dark mode
+const root=document.documentElement,mb=$("#mode");
+const theme=()=>root.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
+const paint=()=>mb.textContent=theme()==="dark"?"☀":"☾";
 if(get("nd-theme"))root.dataset.theme=get("nd-theme");
-modeBtn.onclick=()=>{const n=theme()==="dark"?"light":"dark";root.dataset.theme=n;put("nd-theme",n);paintMode()};
-paintMode();
+mb.onclick=()=>{const n=theme()==="dark"?"light":"dark";root.dataset.theme=n;put("nd-theme",n);paint()};paint();
 
-// logo and photo
-const utm='<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#7b4a2a"/><text x="32" y="40" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="22" fill="#fffaf0">UTM</text></svg>';
-function img(el,key,fallback){const v=get(key);el.innerHTML=v?'<img alt="" src="'+v+'">':fallback}
-img($("#logo"),"nd-logo",utm);img($("#photo"),"nd-photo","ND");
-let target=null;
-["logo","photo"].forEach(n=>$("#"+n).onclick=()=>{target=n;$("#file").click()});
-$("#file").onchange=e=>{const f=e.target.files[0];if(!f||!target)return;const r=new FileReader(),t=target;
-r.onload=()=>{put("nd-"+t,r.result);img($("#"+t),"nd-"+t,"")};r.readAsDataURL(f);e.target.value=""};
+// typing tagline
+let li=0,ci=0,del=false;const tg=$("#tag");
+function type(){const w=HERO.lines[li];if(!del){ci++;if(ci>w.length){del=true;return setTimeout(type,1500)}}else{ci--;if(ci<0){del=false;ci=0;li=(li+1)%HERO.lines.length}}tg.textContent=w.slice(0,Math.max(ci,0));setTimeout(type,del?30:70)}
+if(matchMedia("(prefers-reduced-motion:reduce)").matches)tg.textContent=HERO.lines[0];else type();
 
-// home board
-const board=$("#board"),panel=$("#panel");
+// board with red string
 const ic={about:'<circle cx="10" cy="8" r="4"/><path d="M3 21c0-4 3-7 7-7"/><circle cx="17" cy="16" r="3"/><path d="M19.2 18.2 22 21"/>',education:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v6"/>',skills:'<path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/><path d="M14 4l-4 16"/>',activities:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',certificates:'<circle cx="12" cy="9" r="5"/><path d="M9 13.5 7.5 21 12 18.5l4.5 2.5-1.5-7.5"/>',connect:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'};
-board.innerHTML='<svg class="strings" aria-hidden="true"><polyline id="str"/></svg>'+ids.map(id=>`<button class="sec" data-id="${id}" aria-pressed="false"><svg class="em" viewBox="0 0 24 24" aria-hidden="true">${ic[id]}</svg><h3>${S[id].t}</h3><span>${S[id].d}</span></button>`).join("");
+const board=$("#board"),panel=$("#panel");
+board.innerHTML='<svg class="strings" aria-hidden="true"><polyline id="str"/></svg>'+ids.map(id=>`<button class="sec" data-id="${id}" aria-pressed="false"><svg class="em" viewBox="0 0 24 24" aria-hidden="true">${ic[id]}</svg><h3>${SECTIONS[id].title}</h3><span>${SECTIONS[id].desc}</span></button>`).join("");
 function strings(){const r=board.getBoundingClientRect();if(!r.width)return;$("#str").setAttribute("points",[...board.querySelectorAll(".sec")].map(b=>{const q=b.getBoundingClientRect();return (q.left+q.width/2-r.left)+","+(q.top-r.top)}).join(" "))}
 addEventListener("resize",strings);setTimeout(strings,300);if(document.fonts)document.fonts.ready.then(strings);
 
-// typing tagline
-const lines=["A Computer Science student","Specialising in Data Engineering"];let li=0,ci=0,del=false;const tg=$("#tag");
-function type(){const w=lines[li];if(!del){ci++;if(ci>w.length){del=true;return setTimeout(type,1500)}}else{ci--;if(ci<0){del=false;ci=0;li=(li+1)%lines.length}}tg.textContent=w.slice(0,Math.max(ci,0));setTimeout(type,del?30:70)}
-if(matchMedia("(prefers-reduced-motion:reduce)").matches)tg.textContent=lines[0];else type();
-
-// education logos
-function snap(box){const c=box.cloneNode(true);c.querySelectorAll(".lg").forEach(b=>b.innerHTML="");return c.innerHTML}
-function fillLogos(r){r.querySelectorAll(".lg").forEach(b=>{const v=get("nd-lg-"+b.dataset.k)||(b.dataset.k==="utm"?get("nd-logo"):null);b.innerHTML=v?'<img alt="" src="'+v+'">':b.dataset.n})}
-let lgk=null;
-document.addEventListener("click",e=>{const b=e.target.closest(".lg");if(!b||b.closest("[contenteditable=true]"))return;lgk=b.dataset.k;$("#lgfile").click()});
-$("#lgfile").onchange=e=>{const f=e.target.files[0];if(!f||!lgk)return;const r=new FileReader(),k=lgk;r.onload=()=>{put("nd-lg-"+k,r.result);fillLogos(document)};r.readAsDataURL(f);e.target.value=""};
-
-// editing
-function editor(box,id,btn){fillLogos(box);let on=false;btn.onclick=()=>{on=!on;box.contentEditable=on;btn.textContent=on?"Done":"Edit";if(on)box.focus();else{saved[id]=snap(box);put("nd-sections",JSON.stringify(saved))}};
-box.oninput=()=>{saved[id]=snap(box);put("nd-sections",JSON.stringify(saved))}}
-
-// homepage preview
+// press a section: preview on the homepage, then "Open now" opens its page
 function preview(id){
   board.querySelectorAll(".sec").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===id));
   panel.classList.remove("hide");
-  panel.innerHTML=`<h2>${S[id].t}</h2><div class="c">${body(id)}</div><div class="bar"><button class="btn" data-e>Edit</button><button class="btn fill" data-o>Open now</button></div>`;
-  editor(panel.querySelector(".c"),id,panel.querySelector("[data-e]"));
+  panel.innerHTML=`<h2>${SECTIONS[id].title}</h2><div class="c">${SECTIONS[id].content}</div><div class="bar"><button class="btn fill" data-o>Open now</button></div>`;
   panel.querySelector("[data-o]").onclick=()=>{location.hash=id};
   panel.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 board.onclick=e=>{const b=e.target.closest(".sec");if(b)preview(b.dataset.id)};
-
-// pages
 function route(){
   const h=location.hash.slice(1),pg=$("#page");
-  if(S[h]){
+  if(SECTIONS[h]){
     $("#home").classList.add("hide");pg.classList.remove("hide");
-    pg.innerHTML=`<div class="page"><button class="btn" data-b>Back to home</button><h1 style="margin-top:16px">${S[h].t}</h1><div class="c">${body(h)}</div><div class="bar"><button class="btn fill" data-e>Edit</button></div></div>`;
-    pg.querySelector("[data-b]").onclick=()=>{location.hash="home"};
-    editor(pg.querySelector(".c"),h,pg.querySelector("[data-e]"));
-    scrollTo(0,0);
+    pg.innerHTML=`<div class="page"><button class="btn" data-b>Back to home</button><h1 style="margin-top:16px">${SECTIONS[h].title}</h1><div class="c">${SECTIONS[h].content}</div></div>`;
+    pg.querySelector("[data-b]").onclick=()=>{location.hash="home"};scrollTo(0,0);
   }else{pg.classList.add("hide");$("#home").classList.remove("hide");strings()}
 }
 addEventListener("hashchange",route);route();
