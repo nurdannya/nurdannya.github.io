@@ -172,8 +172,8 @@ const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}}, put=(k,
 $("#short").textContent=HERO.shortName;$("#full").textContent=HERO.fullName;$("#stamp").textContent=HERO.stamp;
 $("#li").href=HERO.linkedin;$("#em").href="mailto:"+HERO.email;
 function pic(el,src,fallback){const i=new Image();i.alt="";i.onload=()=>el.replaceChildren(i);i.src=src;if(fallback)el.innerHTML=fallback}
-pic($("#logo"),"assets/logos/utm.png",'<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#7b4a2a"/><text x="32" y="40" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="22" fill="#fffaf0">UTM</text></svg>');
-pic($("#photo"),"assets/profile.jpg");
+pic($("#logo"),"utm.png",'<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#7b4a2a"/><text x="32" y="40" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="22" fill="#fffaf0">UTM</text></svg>');
+pic($("#photo"),"profile.jpg");
 
 // light and dark mode
 const root=document.documentElement,mb=$("#mode");
