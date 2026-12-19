@@ -30,7 +30,7 @@ h1{font-size:clamp(26px,5vw,42px);line-height:1.15;margin:0}
 .stamp{display:inline-block;border:3px double var(--string);color:var(--string);padding:1px 12px;transform:rotate(-6deg);font:19px "Special Elite",monospace;margin-bottom:10px}
 .tag{min-height:1.7em;color:var(--acc);margin:8px 0 0;font-family:"Special Elite",monospace}
 .tag::after{content:"▍";animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}
-.board{position:relative;background:linear-gradient(var(--veil),var(--veil)),url("IMAGE_DATA_HERE") center/cover;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px 22px;padding:30px 20px;border:2px dashed var(--line);border-radius:6px}
+.board{position:relative;background:linear-gradient(var(--veil),var(--veil)),url("background.jpeg") center/cover;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px 22px;padding:30px 20px;border:2px dashed var(--line);border-radius:6px}
 .strings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .strings polyline{fill:none;stroke:var(--string);stroke-width:2.5;stroke-dasharray:7 5;opacity:.85}
 .sec{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:3px;padding:26px 18px 18px;text-align:left;box-shadow:3px 4px 0 var(--line);transition:transform .2s}
@@ -107,13 +107,13 @@ SECTIONS.education = {
   title: "Education",
   desc: "Where I studied",
   content: `
-<div class="sch"><span class="lg" data-n="UTM"><img src="assets/logos/utm.png" alt="UTM logo" onerror="this.remove()"></span>
+<div class="sch"><span class="lg" data-n="UTM"><img src="utm.png" alt="UTM logo" onerror="this.remove()"></span>
 <p><b>UNIVERSITI TEKNOLOGI MALAYSIA (UTM)</b><br>Bachelor in Computer Science (Data Engineering)</p></div>
 
-<div class="sch"><span class="lg" data-n="KMS"><img src="assets/logos/kms.png" alt="KMS logo" onerror="this.remove()"></span>
+<div class="sch"><span class="lg" data-n="KMS"><img src="kms.png" alt="KMS logo" onerror="this.remove()"></span>
 <p><b>KOLEJ MATRIKULASI SELANGOR</b><br>Foundation</p></div>
 
-<div class="sch"><span class="lg" data-n="SMSS"><img src="assets/logos/smss.png" alt="SMSS logo" onerror="this.remove()"></span>
+<div class="sch"><span class="lg" data-n="SMSS"><img src="smss.png" alt="SMSS logo" onerror="this.remove()"></span>
 <p><b>SEKOLAH MENENGAH SAINS SELANGOR</b><br>Secondary school</p></div>
 `};
 </script>
@@ -172,8 +172,8 @@ const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}}, put=(k,
 $("#short").textContent=HERO.shortName;$("#full").textContent=HERO.fullName;$("#stamp").textContent=HERO.stamp;
 $("#li").href=HERO.linkedin;$("#em").href="mailto:"+HERO.email;
 function pic(el,src,fallback){const i=new Image();i.alt="";i.onload=()=>el.replaceChildren(i);i.src=src;if(fallback)el.innerHTML=fallback}
-pic($("#logo"),"assets/logos/utm.png",'<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#7b4a2a"/><text x="32" y="40" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="22" fill="#fffaf0">UTM</text></svg>');
-pic($("#photo"),"assets/profile.jpg");
+pic($("#logo"),"utm.png",'<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#7b4a2a"/><text x="32" y="40" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="22" fill="#fffaf0">UTM</text></svg>');
+pic($("#photo"),"profile.jpg");
 
 // light and dark mode
 const root=document.documentElement,mb=$("#mode");
