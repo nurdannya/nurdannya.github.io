@@ -11,7 +11,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--veil:rgba(35,24,18,.6);--bgv:rgba(35,24,18,.65);--bg:#231812;--card:#33241b;--ink:#f1e4cf;--mute:#bfa88f;--acc:#d9a273;--line:#4d392b;--string:#e0665e;--onacc:#231812;color-scheme:dark}}
 :root[data-theme="dark"]{--veil:rgba(35,24,18,.6);--bgv:rgba(35,24,18,.65);--bg:#231812;--card:#33241b;--ink:#f1e4cf;--mute:#bfa88f;--acc:#d9a273;--line:#4d392b;--string:#e0665e;--onacc:#231812;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(var(--bgv),var(--bgv)),url("IMAGE_DATA_HERE") repeat;background-color:var(--bg);color:var(--ink);font:17px/1.65 Lora,Georgia,serif}
+body{margin:0;background:linear-gradient(var(--bgv),var(--bgv)),url("background.jpeg") repeat;background-color:var(--bg);color:var(--ink);font:17px/1.65 Lora,Georgia,serif}
 h1,h2,h3,.tw{font-family:"Special Elite","Courier New",monospace;font-weight:400}
 button{font:inherit;cursor:pointer;color:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -30,7 +30,7 @@ h1{font-size:clamp(26px,5vw,42px);line-height:1.15;margin:0}
 .stamp{display:inline-block;border:3px double var(--string);color:var(--string);padding:1px 12px;transform:rotate(-6deg);font:19px "Special Elite",monospace;margin-bottom:10px}
 .tag{min-height:1.7em;color:var(--acc);margin:8px 0 0;font-family:"Special Elite",monospace}
 .tag::after{content:"▍";animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}
-.board{position:relative;background:linear-gradient(var(--veil),var(--veil)),url("background.jpeg") center/cover;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px 22px;padding:30px 20px;border:2px dashed var(--line);border-radius:6px}
+.board{position:relative;background:linear-gradient(var(--veil),var(--veil)),url("center.jpeg") center/cover;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px 22px;padding:30px 20px;border:2px dashed var(--line);border-radius:6px}
 .strings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .strings polyline{fill:none;stroke:var(--string);stroke-width:2.5;stroke-dasharray:7 5;opacity:.85}
 .sec{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:3px;padding:26px 18px 18px;text-align:left;box-shadow:3px 4px 0 var(--line);transition:transform .2s}
